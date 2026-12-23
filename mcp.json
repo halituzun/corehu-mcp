@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "corehu": {
+      "url": "https://corehu.com/api/mcp/account"
+    }
+  }
+}

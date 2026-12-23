@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "corehu": {
+      "type": "streamable-http",
+      "url": "https://corehu.com/api/mcp",
+      "alwaysAllow": [],
+      "disabled": false,
+      "timeout": 60
+    }
+  }
+}

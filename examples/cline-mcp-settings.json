@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "corehu": {
+      "type": "streamableHttp",
+      "url": "https://corehu.com/api/mcp/account",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

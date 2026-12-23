@@ -1,0 +1,25 @@
+{
+  "name": "corehu",
+  "displayName": "CoreHu GPU Cloud",
+  "description": "Find, price and rent cloud GPUs, get recommendations and manage CoreHu machines with explicit approval.",
+  "version": "1.1.15",
+  "author": {
+    "name": "CoreHu",
+    "email": "info@corehu.com"
+  },
+  "publisher": "CoreHu",
+  "homepage": "https://corehu.com/developers/mcp",
+  "repository": "https://github.com/halituzun/corehu-mcp",
+  "license": "MIT",
+  "logo": "logo.png",
+  "keywords": [
+    "gpu",
+    "cloud",
+    "mcp",
+    "h100",
+    "rtx-4090",
+    "llm"
+  ],
+  "category": "Cloud Infrastructure",
+  "mcpServers": "mcp.json"
+}

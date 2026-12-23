@@ -5,7 +5,7 @@ Find, price and rent cloud GPUs from your AI assistant. [CoreHu](https://corehu.
 any other MCP client can search live GPU offers, compare hourly prices, estimate job costs and, once you sign in and allow
 it, rent and manage machines.
 
-This repository holds the public configuration: the MCP Registry entry, a Claude Code plugin, a Gemini CLI extension, an Antigravity plugin and install instructions.
+This repository holds the public configuration: the MCP Registry entry, plugins for Claude Code, Cursor and Antigravity, a Gemini CLI extension, and install instructions for other MCP clients.
 The server itself is hosted by CoreHu; there is nothing to install or run locally.
 
 | Server | URL | Sign-in |
@@ -53,18 +53,32 @@ agy plugin install https://github.com/halituzun/corehu-mcp
 
 Open **Plugins → Installed → CoreHu GPU Cloud** and complete the CoreHu OAuth sign-in when prompted. No API token is stored in this repository.
 
-**VS Code**: [Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22corehu%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//corehu.com/api/mcp/account%22%7D) (opens the CoreHu sign-in the first time a tool runs), or `.vscode/mcp.json`:
+**VS Code / GitHub Copilot**: [Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22corehu%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//corehu.com/api/mcp/account%22%7D) (opens the CoreHu sign-in the first time a tool runs), or `.vscode/mcp.json`:
 
 ```json
 { "servers": { "corehu": { "type": "http", "url": "https://corehu.com/api/mcp/account" } } }
 ```
 
-**Cursor**: [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=corehu&config=eyJ1cmwiOiJodHRwczovL2NvcmVodS5jb20vYXBpL21jcCJ9) adds the catalog server (no sign-in). For account tools, create a connection under
-CoreHu Console → Keys → AI connections and use `~/.cursor/mcp.json`:
+**Cursor**: [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=corehu&config=eyJ1cmwiOiJodHRwczovL2NvcmVodS5jb20vYXBpL21jcC9hY2NvdW50In0=) and complete the CoreHu OAuth sign-in. Or copy `mcp.json` to `~/.cursor/mcp.json`. The repository also includes a Cursor Marketplace plugin manifest in `.cursor-plugin/`.
+
+**OpenCode**
+
+```bash
+opencode mcp add corehu --global --url https://corehu.com/api/mcp/account
+opencode mcp auth corehu
+```
+
+For manual configuration, merge `examples/opencode.json` into your OpenCode config. Remote servers use OAuth by default; no token is stored in the file.
+
+**Cline**: Open **MCP Servers → Remote Servers**, use the name `corehu`, paste the account URL, choose **Streamable HTTP** and click **Add Server**. Complete the browser OAuth sign-in when prompted. The manual configuration is in `examples/cline-mcp-settings.json`; agent-focused instructions are in `llms-install.md`.
+
+**Roo Code**: Copy `examples/roo-mcp.json` to `.roo/mcp.json` in your project for the read-only catalog (no sign-in). For account tools, replace the URL with the account URL and add an authorization header using a connection secret created under **CoreHu Console → Keys → AI connections**:
 
 ```json
-{ "mcpServers": { "corehu": { "url": "https://corehu.com/api/mcp/account", "headers": { "Authorization": "Bearer <SECRET>" } } } }
+{ "mcpServers": { "corehu": { "type": "streamable-http", "url": "https://corehu.com/api/mcp/account", "headers": { "Authorization": "Bearer <SECRET>" }, "disabled": false } } }
 ```
+
+Keep the secret out of source control and leave `alwaysAllow` empty.
 
 ## Tools
 

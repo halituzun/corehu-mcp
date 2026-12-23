@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "corehu": {
+        "type": "remote",
+        "url": "https://corehu.com/api/mcp/account"
+      }
+    }
+  }
+}
