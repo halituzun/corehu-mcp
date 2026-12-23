@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "corehu": {
+      "serverUrl": "https://corehu.com/api/mcp/account",
+      "timeoutSeconds": 30
+    }
+  }
+}

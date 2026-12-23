@@ -5,7 +5,7 @@ Find, price and rent cloud GPUs from your AI assistant. [CoreHu](https://corehu.
 any other MCP client can search live GPU offers, compare hourly prices, estimate job costs and, once you sign in and allow
 it, rent and manage machines.
 
-This repository holds the public configuration: the MCP Registry entry, a Claude Code plugin, a Gemini CLI extension and install instructions.
+This repository holds the public configuration: the MCP Registry entry, a Claude Code plugin, a Gemini CLI extension, an Antigravity plugin and install instructions.
 The server itself is hosted by CoreHu; there is nothing to install or run locally.
 
 | Server | URL | Sign-in |
@@ -44,6 +44,14 @@ gemini extensions install https://github.com/halituzun/corehu-mcp
 ```
 
 After installation, restart Gemini CLI in a trusted folder and run `/mcp auth corehu` to complete OAuth sign-in when required.
+
+**Antigravity**
+
+```bash
+agy plugin install https://github.com/halituzun/corehu-mcp
+```
+
+Open **Plugins → Installed → CoreHu GPU Cloud** and complete the CoreHu OAuth sign-in when prompted. No API token is stored in this repository.
 
 **VS Code**: [Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22corehu%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//corehu.com/api/mcp/account%22%7D) (opens the CoreHu sign-in the first time a tool runs), or `.vscode/mcp.json`:
 
