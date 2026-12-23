@@ -1,0 +1,14 @@
+{
+  "name": "corehu",
+  "version": "1.1.15",
+  "description": "Find live cloud GPU offers, compare hourly prices, estimate workload costs, and manage authorized CoreHu machines with explicit user confirmation.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "corehu": {
+      "type": "http",
+      "url": "https://corehu.com/api/mcp/account",
+      "timeout": 30000,
+      "trust": false
+    }
+  }
+}
