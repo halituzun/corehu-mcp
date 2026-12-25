@@ -1,5 +1,7 @@
 # CoreHu GPU Cloud — MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-halituzun-corehu-mcp-bb7bb926/badge.svg)](https://www.tensorblock.co/mcp/servers/github-halituzun-corehu-mcp-bb7bb926)
+
 Find, price and rent cloud GPUs from your AI assistant. [CoreHu](https://corehu.com) runs a remote
 [Model Context Protocol](https://modelcontextprotocol.io) server, so Claude, ChatGPT, Claude Code, Cursor, VS Code and
 any other MCP client can search live GPU offers, compare hourly prices, estimate job costs and, once you sign in and allow
